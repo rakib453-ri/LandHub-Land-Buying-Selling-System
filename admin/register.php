@@ -1,62 +1,79 @@
 <?php
-require_once __DIR__ . '/../commonui/validation.php';
-requirePost('register.html');
+$fullname = $email = $phone = $dob = $gender = $address = $terms = "";
+$fullnameErr = $emailErr = $phoneErr = $dobErr = $genderErr = $addressErr = $termsErr = "";
+$ok = false;
 
-$name = postString('adminName');
-$email = postString('adminEmail');
-$password = isset($_POST['adminPassword']) && is_string($_POST['adminPassword']) ? $_POST['adminPassword'] : '';
-$confirm = isset($_POST['adminConfirmPassword']) && is_string($_POST['adminConfirmPassword']) ? $_POST['adminConfirmPassword'] : '';
-$phone = postString('adminPhone');
-$adminId = postString('adminId');
-$approval = postString('approvalReason');
-$startDate = postString('adminStartDate');
-$recoveryEmail = postString('recoveryEmail');
-$errors = array();
-$validClearances = array('Level 1', 'Level 2', 'Level 3');
-$validResponsibilities = array('User Governance', 'Compliance', 'Full Administration');
-$validTwoFactorMethods = array('Authenticator app', 'SMS', 'Email code');
-
-if (!isValidName($name)) {
-    $errors[] = 'Administrator name should contain only letters.';
-}
-if (empty($email) || preg_match('/^admin\.[^\s@]+@landhub\.[a-z]{2,}$/', $email) !== 1 || !isValidEmailAddress($email)) {
-    $errors[] = 'Admin email must use admin.name@landhub.domain format.';
-}
-if (strlen($password) < 10 || preg_match('/[A-Z]/', $password) !== 1 || preg_match('/[a-z]/', $password) !== 1 || preg_match('/[0-9]/', $password) !== 1) {
-    $errors[] = 'Admin password needs 10 characters with upper, lower, and number.';
-}
-if (strcmp($password, $confirm) !== 0) {
-    $errors[] = 'Passwords do not match.';
-}
-if (preg_match('/^01[3-9][0-9]{8}$/', $phone) !== 1) {
-    $errors[] = 'Enter a valid 11-digit admin phone number.';
-}
-if (preg_match('/^ADM-[0-9]{5}$/', $adminId) !== 1) {
-    $errors[] = 'Administrator ID must use the format ADM-12345.';
-}
-if (strlen($approval) < 20) {
-    $errors[] = 'Approval reason must contain at least 20 characters.';
-}
-if (!preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/', $startDate, $dateParts)
-    || !checkdate((int) $dateParts[2], (int) $dateParts[3], (int) $dateParts[1])) {
-    $errors[] = 'Select a valid access start date.';
-}
-if ($recoveryEmail !== '' && !isValidEmailAddress($recoveryEmail)) {
-    $errors[] = 'Enter a valid recovery email address.';
-}
-if (!isAllowedSelection('securityClearance', $validClearances)) {
-    $errors[] = 'Choose a valid security clearance.';
-}
-if (!isAllowedSelection('systemResponsibility', $validResponsibilities)) {
-    $errors[] = 'Choose a valid system responsibility.';
-}
-if (!isAllowedSelection('twoFactorMethod', $validTwoFactorMethods)) {
-    $errors[] = 'Choose a valid two-factor method.';
+function test_input($data) {
+    if (!is_string($data)) return "";
+    return trim($data);
 }
 
-if ($errors) {
-    renderValidationErrors('Administrator registration validation failed', $errors, 'register.html');
-}
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $fullname = test_input($_POST["fullname"] ?? "");
+    $email = test_input($_POST["email"] ?? "");
+    $phone = test_input($_POST["phone"] ?? "");
+    $dob = test_input($_POST["dob"] ?? "");
+    $gender = test_input($_POST["gender"] ?? "");
+    $address = test_input($_POST["address"] ?? "");
+    $terms = test_input($_POST["terms"] ?? "");
 
-header('Location: profile.html');
-exit;
+    if ($fullname === "") {
+        $fullnameErr = "Enter a valid name (3–60 letters and spaces)";
+    }
+    elseif (!preg_match("/^[A-Za-z ]{3,60}$/D", $fullname)) {
+        $fullnameErr = "Enter a valid name (3–60 letters and spaces)";
+    }
+
+    if ($email === "") {
+        $emailErr = "Enter a valid email address";
+    }
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $emailErr = "Enter a valid email address";
+    }
+
+    if ($phone === "") {
+        $phoneErr = "Enter an 11-digit phone number starting with 01";
+    }
+    elseif (!ctype_digit($phone) || strlen($phone) != 11 || !str_starts_with($phone, "01")) {
+        $phoneErr = "Enter an 11-digit phone number starting with 01";
+    }
+
+    if ($dob === "") {
+        $dobErr = "Select a valid date of birth";
+    }
+    elseif (!preg_match("/^\d{4}-\d{2}-\d{2}$/D", $dob) || !checkdate((int)substr($dob,5,2), (int)substr($dob,8,2), (int)substr($dob,0,4))) {
+        $dobErr = "Select a valid date of birth";
+    }
+    elseif ($dob > date("Y-m-d", strtotime("-18 years"))) {
+        $dobErr = "Admin must be at least 18 years old";
+    }
+
+    if ($gender === "") {
+        $genderErr = "Select your gender";
+    }
+    elseif (!in_array($gender, ["Male", "Female", "Other"], true)) {
+        $genderErr = "Select your gender";
+    }
+
+    if ($address === "") {
+        $addressErr = "Address must contain at least 10 characters";
+    }
+    elseif (strlen($address) < 10) {
+        $addressErr = "Address must contain at least 10 characters";
+    }
+
+    if ($terms === "") {
+        $termsErr = "Accept Terms and Conditions";
+    }
+    elseif ($terms !== "yes") {
+        $termsErr = "Accept Terms and Conditions";
+    }
+    $ok = !$fullnameErr && !$emailErr && !$phoneErr && !$dobErr && !$genderErr && !$addressErr && !$termsErr;
+}
+?>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>LandHub - Admin Registration</title><link rel="stylesheet" href="css/style.css"><script src="js/validation.js" defer></script></head><body><header><h1>LandHub</h1><p>Online Land Buying and Selling Management System</p></header><nav><a href="../commonui/index.html">Home</a><a href="../commonui/login.php">Login</a><a href="../admin/register.php">Admin</a><a href="../seller/register.php">Seller</a><a href="../buyer/register.php">Buyer</a><a href="../agent/register.php">Agent</a></nav><main><div class="form-container"><h2>Admin Registration</h2><form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" onsubmit="return validateForm()" onreset="clearMessage()" novalidate><div class="form-group"><label for="fullname">Full Name</label><input type="text" id="fullname" name="fullname" value="<?php echo htmlspecialchars($fullname); ?>"><span class="error"><?php echo $fullnameErr; ?></span></div>
+<div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" value="<?php echo htmlspecialchars($email); ?>"><span class="error"><?php echo $emailErr; ?></span></div>
+<div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" value="<?php echo htmlspecialchars($phone); ?>"><span class="error"><?php echo $phoneErr; ?></span></div>
+<div class="form-group"><label for="dob">Date of Birth</label><input type="date" id="dob" name="dob" value="<?php echo htmlspecialchars($dob); ?>"><span class="error"><?php echo $dobErr; ?></span></div>
+<div class="form-group">Gender<br><label><input type="radio" name="gender" value="Male" <?php if ($gender == "Male") echo "checked"; ?>> Male</label> <label><input type="radio" name="gender" value="Female" <?php if ($gender == "Female") echo "checked"; ?>> Female</label> <label><input type="radio" name="gender" value="Other" <?php if ($gender == "Other") echo "checked"; ?>> Other</label><span class="error"><?php echo $genderErr; ?></span></div><div class="form-group"><label for="address">Address</label><textarea id="address" name="address" rows="4"><?php echo htmlspecialchars($address); ?></textarea><span class="error"><?php echo $addressErr; ?></span></div><label><input type="checkbox" id="terms" name="terms" value="yes" <?php if ($terms == "yes") echo "checked"; ?>> I Agree to Terms and Conditions</label><span class="error"><?php echo $termsErr; ?></span><p id="message" role="status"></p><div class="buttons"><input type="submit" value="Confirm"><input type="button" value="Reset" onclick="window.location.href=window.location.pathname"></div></form><?php if ($ok) { echo '<p class="success">Registration validation successful!</p>'; } ?></div></main><footer>© 2026 LandHub. All Rights Reserved.</footer></body></html>
