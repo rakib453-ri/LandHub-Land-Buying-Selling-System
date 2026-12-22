@@ -1,26 +1,68 @@
-# LandHub — Admin Module and shared project foundation
+﻿# LandHub - Land Buying and Selling System
 
-Original LandHub MVC code, using course folder conventions from https://github.com/hsazzad-prog/WT_Fall2026. Review, modify and test your own work; acknowledge assistance according to course rules. No customer-specific module is included. Shared registration and login support both roles to enable later integration.
+Web Technology Final Lab Project.
 
-## Local setup
-1. Extract the folder to C:\xampp\htdocs\LandHub_Admin_Full (or your existing repository folder). Start Apache and MySQL.
-2. Import landhub.sql using phpMyAdmin. It creates the shared database `landhub`. Back up existing data and check schema first. Do not overwrite a different existing database without review.
-3. Open http://localhost/LandHub_Admin_Full/ (adjust the folder name). Create the initial admin before sharing access; first-admin setup is for local lab use only. Register a test customer for Admin customer management. Customer login needs the teammate's dashboard files before it can enter that dashboard.
-4. Use dummy test records, not real personal information. Never commit passwords or database dumps containing user data.
+## User Roles
+- Admin
+- Customer
 
-## Admin operations (10)
-- Category: add, list, rename, delete unused categories.
-- Customer: list, block/activate, delete customers (deletion cascades to associated records).
-- Land: list, approve/reject, delete listings.
+## Admin Features
+1. Add Category
+2. View Categories
+3. Update Category
+4. Delete Category
+5. View Customers
+6. Update Customer Status
+7. Delete Customer
+8. View Land Listings
+9. Approve or Reject Land
+10. Delete Land
 
-Admin AJAX is implemented by `control/admin_search_control.php` and `js/admin_search.js`. Session, remember-email cookie, server/client validation and SQL prepared statements are in shared files.
+## Customer Features
+1. Add Land
+2. View Own Lands
+3. Edit Land
+4. Delete Land
+5. Browse Approved Lands
+6. Send Purchase Request
+7. View Purchase Requests
+8. Cancel Purchase Request
+9. View Profile
+10. Update Profile
 
-## Merge with teammate
-The Customer Full package uses a standalone test database. Copy ONLY its six module-specific files into matching folders in the shared repo: control/customer_control.php, control/customer_search_control.php, model/customer_model.php, view/customer.php, view/land_fields.php, js/customer_search.js. Keep this project's shared DB connection, SQL, authentication, home, header and CSS. Use the shared `landhub` schema, not the standalone test schema. After merging, test both roles together. There is no real payment or legal ownership transfer.
+## Technologies
+- HTML
+- CSS
+- JavaScript
+- PHP
+- MySQL
+- MVC Architecture
+- AJAX and JSON
+- Session and Cookie
+- Git and GitHub
 
-## Tests to perform before submitting
-- Invalid form values, duplicate email, password validation, login, logout, cookie and session access checks.
-- Add/list/rename/delete a disposable category. A category referenced by a land listing must not be deletable.
-- Register dummy customers; live-search by name/email, block, reactivate, and delete a disposable test customer.
-- After merging customer files, create a listing as customer; approve/reject/delete as admin. Check both roles and request workflow.
-- PHP/JS syntax can be checked locally; live MySQL integration is not yet verified.
+## Project Structure
+- control/ - Request handling and validation
+- model/ - Database operations
+- view/ - User interface
+- css/ - Stylesheets
+- js/ - JavaScript and AJAX
+- images/ - Image assets
+- uploads/ - Reserved upload directory
+
+## Installation
+1. Start Apache and MySQL in XAMPP.
+2. Place the project inside the htdocs directory.
+3. Import landhub.sql using phpMyAdmin after reviewing any existing database.
+4. Open http://localhost/LandHub_Final_Git/
+5. Register the initial Admin and Customer accounts.
+
+## Scope
+This academic lab project supports land listings, moderation and purchase requests. It does not process real payments or legal ownership transfers.
+
+## Reference
+Course MVC folder conventions:
+https://github.com/hsazzad-prog/WT_Fall2026
+
+## Previous Lab Tasks
+Earlier HTML, CSS, JavaScript and PHP validation tasks are preserved in the previous_lab_tasks directory. The final application uses the MVC structure with Admin and Customer roles.
