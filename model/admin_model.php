@@ -10,3 +10,6 @@ function listCustomers($db,$search='') {
 }
 function changeCustomerStatus($db,$id,$status) { return changeRows($db,"UPDATE users SET status=? WHERE id=? AND role='customer'",'si',$status,$id); }
 function removeCustomer($db,$id) { return changeRows($db,"DELETE FROM users WHERE id=? AND role='customer'",'i',$id); }
+function listAllLands($db) { return readRows($db,'SELECT l.*,u.fullname,c.name AS category FROM lands l JOIN users u ON l.owner_id=u.id JOIN categories c ON l.category_id=c.id ORDER BY l.id DESC'); }
+function moderateLand($db,$id,$status) { return changeRows($db,'UPDATE lands SET status=? WHERE id=?','si',$status,$id); }
+function removeLand($db,$id) { return changeRows($db,'DELETE FROM lands WHERE id=?','i',$id); }

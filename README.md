@@ -1,51 +1,26 @@
-# LandHub - Land Buying and Selling System
+# LandHub — Admin Module and shared project foundation
 
-A Web Technology lab project for a multi-user land marketplace with PHP form validation.
+Original LandHub MVC code, using course folder conventions from https://github.com/hsazzad-prog/WT_Fall2026. Review, modify and test your own work; acknowledge assistance according to course rules. No customer-specific module is included. Shared registration and login support both roles to enable later integration.
 
-## Pages
+## Local setup
+1. Extract the folder to C:\xampp\htdocs\LandHub_Admin_Full (or your existing repository folder). Start Apache and MySQL.
+2. Import landhub.sql using phpMyAdmin. It creates the shared database `landhub`. Back up existing data and check schema first. Do not overwrite a different existing database without review.
+3. Open http://localhost/LandHub_Admin_Full/ (adjust the folder name). Create the initial admin before sharing access; first-admin setup is for local lab use only. Register a test customer for Admin customer management. Customer login needs the teammate's dashboard files before it can enter that dashboard.
+4. Use dummy test records, not real personal information. Never commit passwords or database dumps containing user data.
 
-- `commonui/index.html` - homepage
-- `commonui/login.html` - shared login with user category selection
-- `commonui/register.html` - role registration selector
-- `admin/register.html` and `admin/profile.html` - administration registration and workspace
-- `customer/register.html` and `customer/profile.html` - customer registration and workspace
-- `manager/register.html` and `manager/profile.html` - manager registration and workspace
-- `seller/register.html` and `seller/profile.html` - seller registration and workspace
-- `commonui/login.php` - server-side login validation
-- `customer/register.php`, `seller/register.php`, `manager/register.php`, and `admin/register.php` - role-specific server-side registration validation
-- `commonui/validation.php` - shared PHP validation and error rendering helpers
+## Admin operations (10)
+- Category: add, list, rename, delete unused categories.
+- Customer: list, block/activate, delete customers (deletion cascades to associated records).
+- Land: list, approve/reject, delete listings.
 
-## Lab Task 2 - CSS design
+Admin AJAX is implemented by `control/admin_search_control.php` and `js/admin_search.js`. Session, remember-email cookie, server/client validation and SQL prepared statements are in shared files.
 
-The interface uses external CSS with element, class, and ID-compatible selectors, the box model, flexbox, grid, pseudo-classes, hover transitions, responsive media queries, sticky/fixed positioning, z-index, overflow, background styling, and text styling.
+## Merge with teammate
+The Customer Full package uses a standalone test database. Copy ONLY its six module-specific files into matching folders in the shared repo: control/customer_control.php, control/customer_search_control.php, model/customer_model.php, view/customer.php, view/land_fields.php, js/customer_search.js. Keep this project's shared DB connection, SQL, authentication, home, header and CSS. Use the shared `landhub` schema, not the standalone test schema. After merging, test both roles together. There is no real payment or legal ownership transfer.
 
-Separate member/role stylesheets are located in:
-
-- `admin/css/admin.css`
-- `customer/css/customer.css`
-- `manager/css/manager.css`
-- `seller/css/seller.css`
-
-The shared stylesheet is `commonui/css/style.css`.
-
-## Lab Task 3 - JavaScript validation
-
-The login form validates email format, password length and number, and user category selection. Each of the four registration pages has a separate JavaScript file under its role `js` folder.
-
-- `commonui/js/login.js` - login validation
-- `customer/js/register.js` - customer rules
-- `seller/js/register.js` - seller rules
-- `manager/js/register.js` - manager rules
-- `admin/js/register.js` - administrator rules
-
-Validation uses variables, functions, submit events, DOM access, conditions, regular expressions, `preventDefault()`, and `innerHTML` messages.
-
-## Final Term Lab Task 01 - PHP server-side validation
-
-The login and registration forms submit to PHP handlers using POST. Each handler rechecks the Lab Task 3 validation rules on the server and displays validation errors if input is invalid. The registration handlers validate only; this project does not store accounts in a database.
-
-The PHP handlers use predefined validation functions including `isset()`, `empty()`, `trim()`, `strlen()`, `preg_match()`, `filter_var()`, `in_array()`, `strcmp()`, `ctype_digit()`, and `checkdate()`.
-
-## Run locally
-
-Run the project through a PHP-enabled web server (for example, start Apache in XAMPP) and visit `http://localhost/LandHub-Land-Buying-Selling-System/commonui/index.html`. Opening the HTML files directly or using Python's static HTTP server will not execute PHP validation.
+## Tests to perform before submitting
+- Invalid form values, duplicate email, password validation, login, logout, cookie and session access checks.
+- Add/list/rename/delete a disposable category. A category referenced by a land listing must not be deletable.
+- Register dummy customers; live-search by name/email, block, reactivate, and delete a disposable test customer.
+- After merging customer files, create a listing as customer; approve/reject/delete as admin. Check both roles and request workflow.
+- PHP/JS syntax can be checked locally; live MySQL integration is not yet verified.
