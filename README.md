@@ -60,9 +60,7 @@ Web Technology Final Lab Project.
 ## Scope
 This academic lab project supports land listings, moderation and purchase requests. It does not process real payments or legal ownership transfers.
 
-## Reference
-Course MVC folder conventions:
-https://github.com/hsazzad-prog/WT_Fall2026
+
 
 ## Previous Lab Tasks
 Earlier HTML, CSS, JavaScript and PHP validation tasks are preserved in the previous_lab_tasks directory. The final application uses the MVC structure with Admin and Customer roles.
