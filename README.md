@@ -54,7 +54,7 @@ Web Technology Final Lab Project.
 1. Start Apache and MySQL in XAMPP.
 2. Place the project inside the htdocs directory.
 3. Import landhub.sql using phpMyAdmin after reviewing any existing database.
-4. Open http://localhost/LandHub_Final_Git/
+4. Open http://localhost/LandHub/
 5. Register the initial Admin and Customer accounts.
 
 ## Scope
@@ -66,3 +66,4 @@ https://github.com/hsazzad-prog/WT_Fall2026
 
 ## Previous Lab Tasks
 Earlier HTML, CSS, JavaScript and PHP validation tasks are preserved in the previous_lab_tasks directory. The final application uses the MVC structure with Admin and Customer roles.
+
